@@ -20,8 +20,15 @@ export function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useCart();
 
   function sendOrder() {
-    if (!size || !city.trim() || !state.trim()) {
-      alert("Please select your size, city and state.");
+    const isPaint = product.category === "paint-fabric" && product.subCategory === "paint";
+
+    // Only validate size if not paint
+    if (!isPaint && !size) {
+      alert("Please select your size.");
+      return;
+    }
+    if (!city.trim() || !state.trim()) {
+      alert("Please enter city and state.");
       return;
     }
 
@@ -66,8 +73,14 @@ export function ProductCard({ product }: ProductCardProps) {
   }
 
   function handleAddToCart() {
-    if (!size || !city.trim() || !state.trim()) {
-      alert("Please select your size, city and state.");
+    const isPaint = product.category === "paint-fabric" && product.subCategory === "paint";
+
+    if (!isPaint && !size) {
+      alert("Please select your size.");
+      return;
+    }
+    if (!city.trim() || !state.trim()) {
+      alert("Please enter city and state.");
       return;
     }
 
@@ -145,18 +158,6 @@ export function ProductCard({ product }: ProductCardProps) {
       {!product.inStock && (
         <div className="out-of-stock-badge">OUT OF STOCK</div>
       )}
-      <div className="product-image-wrap">
-        <Image
-          src={product.image}
-          alt={product.name}
-          width={600}
-          height={800}
-          sizes="(max-width: 650px) 50vw, (max-width: 1000px) 33vw, 25vw"
-          className="product-image"
-        />
-        <span className="product-number">NO. {product.id.toUpperCase()}</span>
-        <span className="product-image-action">↗</span>
-      </div>
 
       <div className="product-details">
         <div>
